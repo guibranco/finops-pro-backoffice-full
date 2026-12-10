@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-purple: #79378B;
+  --color-dark-purple: #5e2b6c;
+  --color-accent-lime: #93CD3F;
+  --color-dark-lime: #76a432;
+  --color-bg-main: #F8F5FA;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #3d1a47;
+  --color-text-secondary: #666666;
+  --color-border-main: #E0D8E8;
+  --color-muted-purple: #C8A8D8;
+
+  --sidebar-gradient: linear-gradient(to bottom, #5e2b6c, #3d1a47);
+  --lime-gradient: linear-gradient(to bottom right, #93CD3F, #76a432);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-main text-text-primary font-sans;
+  }
+
+  /* Global Focus Rings */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-purple ring-offset-2;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #eee !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
